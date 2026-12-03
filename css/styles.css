@@ -1,0 +1,64 @@
+body{ font-family: arial; margin:0; background:#FFF8EC; }
+/* Barra de navegación horizontal estilo plantilla */
+.navbar {
+  background: #7A2E00; /* O #F9E79F si la prefieres clara con texto café */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+}
+
+.navbar .logo {
+  color: #FFF8EC;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;      /* Quita los puntos de la lista */
+  display: flex;         /* Pone los enlaces en horizontal */
+  gap: 25px;             /* Espacio entre cada botón/enlace */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: rgba(255, 248, 236, 0.75); /* Tono suave como los links inactivos de la plantilla */
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.activo {
+  color: #FFFFFF;        /* Resalta en blanco al pasar el mouse o estar activo */
+}
+header{ background:#F9E79F ; display:flex; align-items:center; justify-content:space-between; padding:10px 20px; }
+header h1{ font-family: fantasy; font-size:50px; color:#7A2E00; margin:0; }
+header p{ margin:0; font-size:18px; }
+.franja{ background:#7A2E00; height:30px; }
+main{ display:flex; gap:20px; padding:20px; }
+aside{ width:220px; display:flex; flex-direction:column; gap:10px; }
+aside a{ background:white; border:2px solid #7A2E00; border-radius:10px; padding:12px; text-align:center; text-decoration:none; color:#7A2E00; font-weight:bold; }
+.horario{ background:white; border:2px solid #7A2E00; border-radius:10px; padding:12px; text-align:center; }
+.horario h3{ margin:0; color:#7A2E00; }
+section{ flex:1; background:white; border-radius:15px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+.carrusel{ width:100%; height:450px; overflow:hidden; border-radius:15px; }
+.slide{ display:flex; width:400%; height:100%; animation: desl 15s infinite ease-in-out; }
+.slide img{ width:25%; height:100%; object-fit:cover; }
+@keyframes desl{
+  0%{ transform: translateX(0); }
+  25%{ transform: translateX(-25%); }
+  50%{ transform: translateX(-50%); }
+  75%{ transform: translateX(-75%); }
+  100%{ transform: translateX(0); }
+}
+.juegos{ display:flex; gap:15px; margin-top:15px; }
+
+.juego{ flex:1; text-align:center; border:2px solid #7A2E00; border-radius:15px; padding:15px; background:#FFF8EC; font-family: serif;}
+.juego h3{ color:#7A2E00; margin-top:0; }
+.juego input{ width:60px; height:30px; text-align:center; font-size:14px; margin:3px; }
+.juego button{ width:90%; height:35px; background:#7A2E00; color:white; border-radius:10px; font-size:14px; cursor:pointer; margin-top:5px; }
+.juego .resultado{ font-weight:bold; color:#7A2E00; margin-top:8px; min-height:40px; }
+footer{ background:#7A2E00; color:white; text-align:center; padding:15px; margin-top:20px; }
