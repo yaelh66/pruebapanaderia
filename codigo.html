@@ -1,117 +1,141 @@
 <!doctype html>
-<html lang="en">   
-<title> LA ESPIGA </title>
-    <style>
-.body {background-color: beige;
-justify-content: center;}
-.mega {width: 100%;
-    height: 300px;
-    display: flex;
-}
-.mini {width: 220px;
-    height: 270px;
+<html>
+<head>
+<title>MEMBRESÍAS</title>
+<style>
+  .comp {
+    background: linear-gradient(to right, #E67E22, #C65D21);
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
     display: inline-block;
-    margin: 10px;
-    background-color:rgb(223, 160, 160);
-    border-radius: 20px;
-text-align: center;}
-.btn{background-color:rgb(255, 129, 192);
-border-radius: 30px;}
-.img{width: 150px;
-    height: 100px;
-    border-radius: 20px;}
-    .minii {width: 300px;
-    height: 300px;
-    justify-content: center;    
-    display: inline-block;margin: 40px;
-    background-color:rgb(223, 160, 160);
-    border-radius: 20px;
-text-align: center;}
-h1{
-    text-shadow: 0 0 5px hotpink;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+  }
+  .regreso {
+     background: linear-gradient(to right, #E67E22, #C65D21);
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    display: inline-block;
+    margin-top: 20px;
+  }
+  .regreso a{ color:white; text-decoration:none; }
+section.pricing {
+  background: linear-gradient(to right, #4A2C1A, #8B5E3C);
+  padding: 50px 0;
 }
+.pricing .container { width: 90%; max-width: 1200px; margin: auto; }
+.pricing .row { display: flex; justify-content: space-between; gap: 25px; flex-wrap: wrap; }
+.pricing .col-lg-4 { width: 100%; }
+.pricing .card { background: #FFFDF5; border: none; border-radius: 20px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); height: 100%; }
+.pricing .card-body { padding: 30px 20px 20px; }
+.pricing .card-title { margin: 0 0 10px; font-size: 16px; letter-spacing: 2px; font-weight: bold; text-align: center; text-transform: uppercase; color: #4A2C1A; }
+.pricing .card-price { font-size: 55px; margin: 0; text-align: center; color: #C65D21; }
+.pricing .card-price .period { font-size: 14px; }
+.pricing hr { margin: 25px 0; border: 0; border-top: 1px solid #E8C88A; }
+.pricing ul { list-style: none; padding: 0; margin: 0; }
+.pricing ul li { margin-bottom: 22px; font-size: 17px; color: #4A2C1A; position: relative; padding-left: 25px; }
+.pricing .text-muted { color: #aaa; }
+.pricing .btn { display: block; background: #E67E22; color: white; text-decoration: none; text-align: center; padding: 20px; border-radius: 50px; font-size: 15px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+#pantalla{ color:white; text-align:center; margin-top:15px; }
+.input{ height:40px; width:90px; font-size:18px; text-align:center; border-radius:10px; border:1px solid #E8C88A; }
+@media (min-width: 1024px){ .pricing .col-lg-3{ width: 23%; } }
 </style>
+</head>
+<body>
+<section class="pricing py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title text-center">Free</h5>
+            <h6 class="card-price text-center">$100mx<span class="period">/mes</span></h6><hr>
+            <ul>
+              <li>acceso a mas productos</li>
+              <li>descuentos en compras</li>
+              <li>promociones</li>
+              <li>atencion al cliente</li>
+            </ul>
+            <div><center><input type="number" id="membresia1" class="input" value="0" min="0"></center></div>
+        </div></div>
+      </div>
+      <div class="col-lg-3">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title text-center">Plus</h5>
+            <h6 class="card-price text-center">$150mx<span class="period">/mes</span></h6><hr>
+            <ul>
+              <li><strong>5% descuento en compras</strong></li>
+              <li>acceso a productos exclusivos</li>
+              <li>ofertas especiales</li>
+              <li>reservacion de productos</li>
+            </ul>
+            <div><center><input type="number" id="membresia2" class="input" value="0" min="0"></center></div>
+        </div></div>
+      </div>
+      <div class="col-lg-3">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title text-center">Pro</h5>
+            <h6 class="card-price text-center">$200mx<span class="period">/mes</span></h6><hr>
+            <ul>
+              <li><strong>10% descuento en todas las compras</strong></li>
+              <li>productos destacados</li>
+              <li>entrega gratuita en ciertas compras</li>
+              <li>prioridad a reservaciones</li>
+            </ul>
+            <div><center><input type="number" id="membresia3" class="input" value="0" min="0"></center></div>
+        </div></div>
+      </div>
+      <div class="col-lg-3">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title text-center">Premium</h5>
+            <h6 class="card-price text-center">$250mx<span class="period">/mes</span></h6><hr>
+            <ul>
+              <li><strong>15% descuento en todas las compras</strong></li>
+              <li>entrega gratuita a domicilio</li>
+              <li>productos exclusivos</li>
+              <li>reservas anticipadas y privadas</li>
+            </ul>
+            <div><center><input type="number" id="membresia4" class="input" value="0" min="0"></center></div>
+        </div></div>
+      </div>
+    </div>
+    <div>
+      <center>
+        <button id="calcular" class="comp">COMPRAR</button>
+        <button class="regreso"><a href="index.html">VOLVER</a></button>
+        <h4 id="pantalla"></h4>
+      </center>
+    </div>
+  </div>
+</section>
 
-    <center><h1>PANADERÍA "LA ESPIGA"</h1></center>
-    <center><body class="body">
-        
-            <center><h1>Membresías</h1></center>
-            <center>
-            <div class="mega">
-            <div class="minii">
-                <h2>nivel 1: tradicional</h2>
-                <p><ul><li>3% de descuento en compras.</li>
-                    <li>Acceso a promociones especiales.</li>
-                    <li>Acumulación de puntos por compra.</li>
-                    <li>Avisos de productos recién horneados.</li>
-                    </ul></p>
-                <p>$100.00/mes</p>
-                <input type="number" placeholder="cantidad" id="membresia1">
-            </div>
-           <div class="minii">
-                <h2>nivel 2: avanzado</h2>
-                <p><ul><li>5% de descuento en compras.</li>
-                    <li>pieza gratis a compra mayor de $100.</li>
-                    <li>promociones de fin de semana</li>
-                    <li>acceso a rebajas</li>
-                    </ul></p>
-                <p>$150.00/mes</p>
-                <input type="number" placeholder="cantidad" id="membresia2">
-            </div>
-            <div class="minii">
-                <h2>nivel 3: premium</h2>
-                <p><ul><li>10% de descuento en todas las compras.</li>
-                    <li>2 piezas de pan gratis cada mes.</li>
-                    <li>promocion en tu cumpleaños.</li>
-                    <li>accesos anticipados a nuevos productos.</li>
-                    </ul></p>
-                <p>$200.00/mes</p>
-                <input type="number" placeholder="cantidad" id="membresia3">
-            </div>
-            <div class="minii">
-                <h2>nivel 4:black</h2>
-                <p><ul><li>15% de descuento en compras.</li>
-                    <li>docena de pan gratis cada mes.</li>
-                    <li>entregas a domicilio gratis.</li>
-                    <li>productos exclusivos y regalos especiales.</li>
-                    </ul></p>
-                <p>$250.00/mes</p>
-                <input type="number" placeholder="cantidad" id="membresia4">
-            </div>
-        </div><br>
-           <button class="btn" id="calcular" style="margin-top: 30px;">CALCULAR</button>
+<script>
+document.getElementById("calcular").addEventListener("click", function(){
+  let m1 = Number(document.getElementById("membresia1").value) || 0;
+  let m2 = Number(document.getElementById("membresia2").value) || 0;
+  let m3 = Number(document.getElementById("membresia3").value) || 0;
+  let m4 = Number(document.getElementById("membresia4").value) || 0;
+  let total = m1*100 + m2*150 + m3*200 + m4*250;
+  if(total === 0){
+    document.getElementById("pantalla").textContent = "Escribe 1 en la membresia que quieras";
+    return;
+  }
+  let descuento = 0;
+  let nombre = "FREE";
+  if(m4 > 0){ descuento = 15; nombre = "PREMIUM"; }
+  else if(m3 > 0){ descuento = 10; nombre = "PRO"; }
+  else if(m2 > 0){ descuento = 5; nombre = "PLUS"; }
+  else if(m1 > 0){ descuento = 0; nombre = "FREE"; }
 
-<a href="index.html"><button type="button" class="btn" style="margin-top: 30px;">REGRESAR</button></a>
-
-<p id="pantalla"></p>
-            <p id="pantalla"></p></body></center> 
-        <script>
-document.getElementById("calcular").addEventListener("click",()=>{
-    const bolillo = (document.getElementById("bolillo").value)
-    const chocolatin = (document.getElementById("chocolatin").value)
-    const concha = (document.getElementById("concha").value)
-    const cuerno = (document.getElementById("cuerno").value)
-    const oreja = (document.getElementById("oreja").value)
-    const membresia1 = (document.getElementById("membresia1").value)
-    const membresia2 = (document.getElementById("membresia2").value)
-    const membresia3 = (document.getElementById("membresia3").value)
-    const membresia4 = (document.getElementById("membresia4").value)
-const bolilloPrecio = bolillo * 5;
-const chocolatinPrecio = chocolatin * 10;
-const conchaPrecio = concha * 15;
-const cuernoPrecio = cuerno * 20;
-const orejaPrecio = oreja * 10;
-const membresia1Precio = membresia1 * 100;
-const membresia2Precio = membresia2 * 150;
-const membresia3Precio = membresia3 * 200;
-const membresia4Precio = membresia4 * 250;
-const total = bolilloPrecio + chocolatinPrecio + conchaPrecio +
-cuernoPrecio + orejaPrecio + membresia1Precio +
-membresia2Precio + membresia3Precio + membresia4Precio;
-
-document.getElementById("pantalla").textContent = "El total de tu compra es: $" + total;
-
+  localStorage.setItem("membresia", nombre);
+  localStorage.setItem("descuentoMembresia", descuento);
+  document.getElementById("pantalla").innerHTML = "Compraste " + nombre + " por $" + total + ". Tu descuento de " + descuento + "% ya quedo guardado.<br><br><a href='menuyael.html?memb=" + nombre + "&desc=" + descuento + "' style='background:#E67E22;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;'>IR A COMPRAR PAN CON DESCUENTO</a>";
 });
 </script>
-
+</body>
+</html>
 
