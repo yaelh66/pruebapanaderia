@@ -79,40 +79,43 @@
 </head>
 
 <body>
-   <center> <div class="caja">
+    <center>
+        <div class="caja">
+            <h1>Bienvenido a la panaderia espiga</h1>
 
-        <h1>Bienvenido a la panaderia espiga</h1>
-
-        <form id="formulario">
-            <input type="email"id="correo"placeholder="correo electronico"required>
-            <input type="password"id="password"placeholder="contraseña"required>
-            <div class="recordar">
-                <input type="checkbox" id="recordar">
-                <label for="recordar">Recordar contraseña</label>
-            </div>
-            <button type="submit" id="btn">Iniciar sesion</button>
-            <p id="pantalla" style="color: red; margin-top: 10px;"></p>
-            <div class="olvidarcontraseña">
-                <a href=https://passwords.google.com/intro?hl=es>¿Olvidaste tu contraseña?</a>
-            </div>
-        </form>
-    </div></center>
+            <form id="formulario">
+                <input type="email" id="correo" placeholder="correo electronico" required>
+                <input type="password" id="password" placeholder="contraseña" required>
+                <div class="recordar">
+                    <input type="checkbox" id="recordar">
+                    <label for="recordar">Recordar contraseña</label>
+                </div>
+                <button type="submit" id="btn">Iniciar sesion</button>
+                <p id="pantalla" style="color: red; margin-top: 10px;"></p>
+                <div class="olvidarcontraseña">
+                    <a href="https://passwords.google.com/intro?hl=es">¿Olvidaste tu contraseña?</a>
+                </div>
+            </form>
+        </div>
+    </center>
 
     <script>
-        document.getElementById("btn").addEventListener("click",() => {
+        document.getElementById("btn").addEventListener("click", (event) => {
             event.preventDefault();
-            correo = document.getElementById("correo").value;
-            password = document.getElementById("password").value;
-            if (correo != "" && password != "") {
-                window.location.href="index.html";
+
+            const correo = document.getElementById("correo").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const pantalla = document.getElementById("pantalla");
+
+            if (correo !== "" && password !== "") {
+                pantalla.textContent = "";
+                window.location.href = "index.html";
             } else {
-                document.getElementById("pantalla").textContent = "Por favor, completa todos los campos";
-
+                pantalla.textContent = "Por favor, completa todos los campos";
             }
-
         });
-
     </script>
+
 
 </body>
 
