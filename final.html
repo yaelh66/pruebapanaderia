@@ -1,177 +1,466 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-    <title>Nuestra Panadería</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Espiga - Atención al cliente</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #382419;
+            font-family: 'Lora', Georgia, serif;
+            color: #382419;
+        }
+
+        h2 {
+            font-family: 'Rye', Georgia, serif;
+            color: #382419;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .seccion {
+            background-color: #FFFFFF;
+            border: 3px solid #805638;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            box-shadow: 4px 5px 10px #00000040;
+        }
+
+        .imagen-pan {
+            width: 90%;
+            max-width: 400px;
+            border: 5px solid #805638;
+            border-radius: 12px;
+        }
+
+        .accordion-button {
+            background-color: #58351F;
+            color: white;
+            font-weight: bold;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #805638;
+            color: white;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        .accordion-body {
+            background-color: #F1EAE2;
+        }
+
+        .tarjeta {
+            border: 2px solid #805638;
+            height: 100%;
+        }
+
+        .tarjeta .card-header {
+            background-color: #58351F;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tarjeta a {
+            color: #704629;
+            font-weight: bold;
+        }
+
+        .red-social {
+            border: 2px solid #805638;
+            border-radius: 12px;
+            padding: 20px;
+            background-color: #F1EAE2;
+            height: 100%;
+        }
+
+        .red-social img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .red-social a {
+            color: #382419;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-control {
+            border: 2px solid #805638;
+        }
+
+        .form-control:focus {
+            border-color: #58351F;
+            box-shadow: none;
+        }
+
+        .form-check-input {
+            accent-color: #58351F;
+        }
+
+        .btn-cafe {
+            background-color: #382419;
+            color: white;
+            border: 2px solid #805638;
+        }
+
+        .btn-cafe:hover {
+            background-color: #805638;
+            color: white;
+        }
+
+        .estrellas {
+            color: #A87935;
+            font-size: 25px;
+        }
+
+        .linea {
+            border-top: 2px solid #805638;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+    </style>
 </head>
 
-<body bgcolor="#F7F0E8">
+<body>
 
-    <center>
-        <h1><font color="#49372E">Nuestra Panadería</font></h1>
-        <p>Tradición, calidad y sabor en cada pieza</p>
-    </center>
+<div class="container">
 
-    <hr>
+    <section class="seccion">
+        <h2>Preguntas frecuentes</h2>
 
-    <center>
-        <a href="#preguntas">Preguntas frecuentes</a> |
-        <a href="#proveedores">Proveedores</a> |
-        <a href="#resenas">Reseñas</a> |
-        <a href="#conocenos">Conócenos</a>
-    </center>
+        <div class="text-center mb-4">
+            <img src="assets/pancito.jfif" class="imagen-pan" alt="Pan de La Espiga">
+            <p class="mt-3">
+                Conoce más sobre nuestros productos y servicios.
+            </p>
+        </div>
 
-    <hr>
+        <div class="accordion" id="preguntas">
 
-    <PREGUNTAS FRECUENTES>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta1">
+                        1. ¿Qué productos ofrece La Espiga?
+                    </button>
+                </h3>
+                <div id="respuesta1" class="accordion-collapse collapse show" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Ofrecemos pan dulce, pan blanco, pasteles y diferentes productos de panadería.
+                    </div>
+                </div>
+            </div>
 
-    <center>
-        <h2 id="preguntas">
-            <font color="#806451">Preguntas frecuentes</font>
-        </h2>
-    </center>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta2">
+                        2. ¿Cuál es el horario de atención?
+                    </button>
+                </h3>
+                <div id="respuesta2" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Nuestro horario de atención es de lunes a sábado, de 7:00 a.m. a 8:00 p.m.
+                    </div>
+                </div>
+            </div>
 
-    <h3>1. ¿Qué productos ofrecemos?</h3>
-    <p>Ofrecemos panes, pasteles, galletas y productos de repostería.</p>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta3">
+                        3. ¿Realizan pedidos especiales?
+                    </button>
+                </h3>
+                <div id="respuesta3" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Sí, podemos preparar pedidos especiales para eventos y celebraciones.
+                    </div>
+                </div>
+            </div>
 
-    <h3>2. ¿Elaboran pan diariamente?</h3>
-    <p>Sí, nuestros productos se preparan diariamente.</p>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta4">
+                        4. ¿Se pueden realizar pedidos con anticipación?
+                    </button>
+                </h3>
+                <div id="respuesta4" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Sí, puedes comunicarte con nosotros para solicitar tus productos con anticipación.
+                    </div>
+                </div>
+            </div>
 
-    <h3>3. ¿Realizan pedidos especiales?</h3>
-    <p>Sí, realizamos pedidos para eventos y celebraciones.</p>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta5">
+                        5. ¿Qué métodos de pago aceptan?
+                    </button>
+                </h3>
+                <div id="respuesta5" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Puedes consultar en nuestro establecimiento los métodos de pago disponibles.
+                    </div>
+                </div>
+            </div>
 
-    <h3>4. ¿Puedo realizar pedidos anticipados?</h3>
-    <p>Sí, puedes solicitar tus productos con anticipación.</p>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta6">
+                        6. ¿Los productos se preparan diariamente?
+                    </button>
+                </h3>
+                <div id="respuesta6" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Sí, elaboramos nuestros productos diariamente para ofrecer frescura y calidad.
+                    </div>
+                </div>
+            </div>
 
-    <h3>5. ¿Qué métodos de pago aceptan?</h3>
-    <p>Aceptamos efectivo y otros métodos disponibles.</p>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta7">
+                        7. ¿Cuentan con diferentes tipos de pan?
+                    </button>
+                </h3>
+                <div id="respuesta7" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Sí, contamos con distintas variedades de pan dulce y salado.
+                    </div>
+                </div>
+            </div>
 
-    <h3>6. ¿Tienen productos de temporada?</h3>
-    <p>Sí, ofrecemos productos especiales dependiendo de la temporada.</p>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta8">
+                        8. ¿Cómo puedo comunicarme con ustedes?
+                    </button>
+                </h3>
+                <div id="respuesta8" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Puedes contactarnos mediante nuestras redes sociales.
+                    </div>
+                </div>
+            </div>
 
-    <h3>7. ¿Dónde puedo consultar los precios?</h3>
-    <p>Puedes consultar los precios en nuestro establecimiento.</p>
+        </div>
+    </section>
 
-    <h3>8. ¿Cómo puedo contactarlos?</h3>
-    <p>Puedes comunicarte con nosotros mediante nuestras redes sociales.</p>
+    <section class="seccion">
+        <h2>Nuestros proveedores</h2>
 
-    <hr>
-
-    <PROVEEDORES>
-
-    <center>
-        <h2 id="proveedores">
-            <font color="#806451">Nuestros proveedores</font>
-        </h2>
-
-        <p>Empresas que nos ayudan a conseguir ingredientes y materiales.</p>
-    </center>
-
-    <h3>Puratos</h3>
-    <p>Ofrece ingredientes y mejorantes para elaborar pan.</p>
-    <a href="https://www.puratos.com.mx/" target="_blank">Visitar proveedor</a>
-
-    <h3>Dawn Foods</h3>
-    <p>Proporciona mezclas, rellenos y productos de repostería.</p>
-    <a href="https://www.dawnfoods.com/mx/" target="_blank">Visitar proveedor</a>
-
-    <h3>ENCO Alimentos</h3>
-    <p>Ofrece colorantes, esencias y materiales para decorar pasteles.</p>
-    <a href="https://encoalimentos.com/" target="_blank">Visitar proveedor</a>
-
-    <h3>U-Baker</h3>
-    <p>Distribuye ingredientes y materias primas para panaderías.</p>
-    <a href="https://u-baker.com/" target="_blank">Visitar proveedor</a>
-
-    <hr>
-
-    <COMENTARIOS>
-
-    <center>
-        <h2 id="resenas">
-            <font color="#806451">Comenta sobre nosotros:</font>
-        </h2>
-
-        <p>Tu opinión es importante para nosotros.</p>
-    </center>
-
-    <form>
-
-        <h3>Califica nuestros productos:</h3>
-
-        <input type="radio" name="calificacion" value="1">
-        1 estrella
-
-        <br>
-
-        <input type="radio" name="calificacion" value="2">
-        2 estrellas
-
-        <br>
-
-        <input type="radio" name="calificacion" value="3">
-        3 estrellas
-
-        <br>
-
-        <input type="radio" name="calificacion" value="4">
-        4 estrellas
-
-        <br>
-
-        <input type="radio" name="calificacion" value="5">
-        5 estrellas
-
-        <h3>Déjanos tus comentarios::</h3>
-
-        <textarea rows="5" cols="40"
-        placeholder="Escribe tu opinión aquí"></textarea>
-
-        <br><br>
-
-        <input type="submit" value="Enviar reseña">
-
-
-    </form>
-    <a href="index.html"><button type="btn" class="btn">REGRESAR</button></a>
-
-    <hr>
-
-    <CONOCENOS>
-
-    <center>
-        <h2 id="conocenos">
-            <font color="#806451">Conócenos</font>
-        </h2>
-
-        <p>Síguenos en nuestras redes sociales.</p>
-
-        <p>
-            <a href="https://www.facebook.com/" target="_blank">
-            Facebook</a>
+        <p class="text-center mb-4">
+            Trabajamos con proveedores que nos ayudan a mantener la calidad de nuestros productos.
         </p>
 
-        <p>
-            <a href="https://www.instagram.com/" target="_blank">
-            Instagram</a>
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="card tarjeta">
+                    <div class="card-header">Puratos</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            Empresa dedicada a ingredientes y soluciones para panadería, pastelería y chocolate.
+                        </p>
+                        <a href="https://www.puratos.com/" target="_blank">Visitar sitio web</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card tarjeta">
+                    <div class="card-header">Dawn Foods</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            Proveedor de ingredientes y productos para panadería y repostería.
+                        </p>
+                        <a href="https://www.dawnfoods.com/" target="_blank">Visitar sitio web</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card tarjeta">
+                    <div class="card-header">ENCO Alimentos</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            Empresa relacionada con ingredientes y materias primas para la industria alimentaria.
+                        </p>
+                        <a href="https://encoalimentos.com/" target="_blank">Visitar sitio web</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card tarjeta">
+                    <div class="card-header">U-Baker</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            Alternativa de productos e insumos para panadería y repostería.
+                        </p>
+                        <a href="https://www.ubaker.com/" target="_blank">Visitar sitio web</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>Contáctanos</h2>
+
+        <p class="text-center mb-4">
+            Síguenos en nuestras redes sociales para conocer nuestros productos y novedades.
         </p>
 
-        <p>
-            <a href="https://www.tiktok.com/" target="_blank">
-            TikTok</a>
+        <div class="row g-3 text-center">
+
+            <div class="col-12 col-md-4">
+                <div class="red-social">
+                    <img src="assets/instagram.jfif" alt="Instagram">
+                    <p class="mt-3">
+                        <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="red-social">
+                    <img src="assets/facebook.png" alt="Facebook">
+                    <p class="mt-3">
+                        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="red-social">
+                    <img src="assets/tiktok.png" alt="TikTok">
+                    <p class="mt-3">
+                        <a href="https://www.tiktok.com/" target="_blank">TikTok</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>Califica nuestro servicio</h2>
+
+        <p class="text-center">
+            Tu opinión nos ayuda a mejorar. Comparte tu experiencia con nosotros.
         </p>
 
-    </center>
+        <form>
 
-    <hr>
+            <div class="mb-4">
+                <label class="form-label fw-bold">Calificación de atención al cliente:</label>
 
-    <center>
-        <p>
-            <font color="#49372E">
-                Nuestra Panadería - 2026
-            </font>
-        </p>
-    </center>
+                <div class="estrellas">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="atencion" id="atencion5" value="5">
+                        <label class="form-check-label" for="atencion5">★★★★★ Excelente</label>
+                    </div>
 
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="atencion" id="atencion4" value="4">
+                        <label class="form-check-label" for="atencion4">★★★★ Muy buena</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="atencion" id="atencion3" value="3">
+                        <label class="form-check-label" for="atencion3">★★★ Buena</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="atencion" id="atencion2" value="2">
+                        <label class="form-check-label" for="atencion2">★★ Regular</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="atencion" id="atencion1" value="1">
+                        <label class="form-check-label" for="atencion1">★ Puede mejorar</label>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="linea">
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Calificación de nuestra página web:</label>
+
+                <div class="estrellas">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pagina" id="pagina5" value="5">
+                        <label class="form-check-label" for="pagina5">★★★★★ Excelente</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pagina" id="pagina4" value="4">
+                        <label class="form-check-label" for="pagina4">★★★★ Muy buena</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pagina" id="pagina3" value="3">
+                        <label class="form-check-label" for="pagina3">★★★ Buena</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pagina" id="pagina2" value="2">
+                        <label class="form-check-label" for="pagina2">★★ Regular</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pagina" id="pagina1" value="1">
+                        <label class="form-check-label" for="pagina1">★ Puede mejorar</label>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="linea">
+
+            <div class="mb-3">
+                <label for="nombre" class="form-label fw-bold">Nombre:</label>
+                <input type="text" class="form-control" id="nombre" placeholder="Escribe tu nombre">
+            </div>
+
+            <div class="mb-3">
+                <label for="comentario" class="form-label fw-bold">Comentario:</label>
+                <textarea class="form-control" id="comentario" rows="4" placeholder="Escribe tu opinión"></textarea>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-cafe">
+                    Enviar comentario
+                </button>
+            </div>
+            
+                <button type="submit" class="btn btn-cafe"><a href="index.html">
+                    Regresar
+                </button>
+            </a>
+            
+
+        </form>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
+
+
+
+
+                
