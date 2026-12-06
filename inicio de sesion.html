@@ -99,15 +99,12 @@
     </div></center>
 
     <script>
-       <
-  const inicio =document.getElementById("formulario");
-  if (inicio) {
-    inicio.addEventListener("submit", function (e) {
-      e.preventDefault();
-      window.location.href = "./index.html";
-    });
-  }
-
+        document.getElementById("btn").addEventListener("click",() => {
+            event.preventDefault();
+            correo = document.getElementById("correo").value;
+            password = document.getElementById("password").value;
+            if (correo != "" && password != "") {
+                window.location.href="C:/Users/lucer/OneDrive/Documentos/Proyecto_FerMC/index.html";
             } else {
                 document.getElementById("pantalla").textContent = "Por favor, completa todos los campos";
 
