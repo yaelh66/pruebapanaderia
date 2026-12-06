@@ -1,0 +1,115 @@
+
+    <title>Iniciar sesión</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffff99;
+            background-size: cover;
+        }
+
+        .caja {
+            width: 90%;
+            max-width: 600px;
+            background: linear-gradient(to right, #FFFDF5, #FFE8C2);
+            border-radius: 20px;
+            margin-top: 100px;
+            border: 2px solid #E8C88A;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 300px;
+            margin-bottom:30px;
+            font-family:sans-serif;
+            color: #4A2C1A;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 90%;
+            max-width: 510px;
+            height: 30px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #E8C88A;
+            border-radius: 5px;
+            font-size: 16px;
+            color: #4A2C1A;
+            background-color: #FFFDF5;
+        }
+
+        .recordar {
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: #4A2C1A;
+        }
+
+        button {
+            width: 90%;
+            max-width: 300px;
+            height: 56px;
+            background-color: #E67E22;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .olvidarcontraseña {
+            text-align: center;
+            margin-top: 17px;
+            color: #C65D21;
+        } 
+        .olvidarcontraseña a {
+            color: #C65D21;
+        }
+            .login {
+                width: 85%;
+                margin: 40px auto;
+            }
+
+    </style>
+</head>
+
+<body>
+   <center> <div class="caja">
+
+        <h1>Bienvenido a la panaderia espiga</h1>
+
+        <form id="formulario">
+            <input type="email"id="correo"placeholder="correo electronico"required>
+            <input type="password"id="password"placeholder="contraseña"required>
+            <div class="recordar">
+                <input type="checkbox" id="recordar">
+                <label for="recordar">Recordar contraseña</label>
+            </div>
+            <button type="button" id="btn">Iniciar sesion</button>
+            <p id="pantalla" style="color: red; margin-top: 10px;"></p>
+            <div class="olvidarcontraseña">
+                <a href=https://passwords.google.com/intro?hl=es>¿Olvidaste tu contraseña?</a>
+            </div>
+        </form>
+    </div></center>
+
+    <script>
+        document.getElementById("btn").addEventListener("click",() => {
+            correo = document.getElementById("correo").value;
+            password = document.getElementById("password").value;
+            if (correo != "" && password != "") {
+                window.location.href="index.html";
+            } else {
+                document.getElementById("pantalla").textContent = "Por favor, completa todos los campos";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
