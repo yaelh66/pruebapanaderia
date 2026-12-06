@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticket de compra</title>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background-color:#fff8e7;color:#4a2c1a;}
+.t{background-color:#fffdf5;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px rgba(74,44,26,.20);border:2px solid #e8c88a;width:100%;max-width:380px;margin:0 auto;}
+.header{background-color:#4a2c1a;color:white;text-align:center;padding:22px 18px 16px;}
+.header h1{margin:5px 0 2px;font-size:22px;}
+.header p{margin:0;color:#e8c88a;font-size:13px;}
+.aviso{background-color:#ffe8c2;border:2px solid #e8c88a;color:#4a2c1a;text-align:center;padding:12px 14px;margin:16px 16px 0;border-radius:10px;font-weight:bold;font-size:14px;}
+.datos{padding:16px;font-size:13px;line-height:1.8;}
+.datos b{color:#c65d21;}
+.separador{border-top:2px solid #e8c88a;margin:0 16px;}
+.titulo-resumen{text-align:center;color:#c65d21;margin:14px 0 8px;font-size:16px;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+table th{text-align:left;color:#8b5e3c;font-size:12px;padding:8px 16px;border-bottom:2px solid #ffe8c2;}
+table td{padding:10px 16px;border-bottom:1px solid #ffe8c2;}
+table td:last-child, table th:last-child{text-align:right;}
+.totales{padding:14px 16px 18px;font-size:14px;line-height:2;}
+.totales .fila{display:flex;justify-content:space-between;}
+.total-final{background-color:#E67E22;color:white;border-radius:10px;padding:12px 14px;margin-top:8px;display:flex;justify-content:space-between;font-size:20px;font-weight:bold;}
+.botones{display:flex;justify-content:center;padding:16px 16px 18px;}
+.btn-regresar{text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;font-size:14px;background-color:#fffdf5;color:#4a2c1a;border:2px solid #e8c88a;}
+.vacio{text-align:center;padding:10px 16px;font-size:14px;color:#8b5e3c;}
+.debug{font-size:11px;color:#999;text-align:center;padding:0 16px 10px;}
+.codigo-barras{text-align:center;padding:5px 16px 10px;}
+.codigo-barras img{width:100%;max-width:260px;height:auto;}
+</style>
+</head>
+<body>
+<div class="t">
+  <div class="header"><h1>Panaderia Espiga</h1><p>Siempre cerca de ti</p></div>
+  <div class="aviso">Favor de pagar en tienda<br>o sucursal mas cercana</div>
+  <div class="datos"><b>Cliente:</b> Cliente Espiga<br><b>Sucursal:</b> Sucursal centro / Av. Quintana Roo.<br><b>Metodo de pago:</b> Pago en tienda.<br><b>Membresia:</b> <span id="nombre-memb">Sin membresia</span></div>
+  <div class="separador"></div>
+  <h3 class="titulo-resumen">RESUMEN DE TU COMPRA</h3>
+  <div id="lista-productos"></div>
+  <div class="totales">
+    <div class="fila"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+    <div class="fila"><span>Descuento de membresia</span><span id="descuento">$0.00</span></div>
+    <div class="total-final"><span>Total a pagar</span><span id="total">$0.00</span>
+    <img src="" id="imagenn"></div>
+ </div>
+  <div class="codigo-barras">
+    <img src="assets/barras.png" alt="Código de barras">
+  </div>
+  <div class="botones"><a class="btn-regresar" href="index.html">REGRESAR</a></div>
+
+  
+</div>
+
+<script>
+const imagen=document.getElementById("imagenn");
+
+let params = new URLSearchParams(window.location.search);
+
+function leerNumero(nombreLink, nombreMemoria){
+  let v = Number(params.get(nombreLink));
+  if(v && v > 0){ return v; }
+  let m = Number(localStorage.getItem(nombreMemoria));
+  if(m && m > 0){ return m; }
+  return 0;
+}
+
+let con = leerNumero("con", "cantConcha");
+let or = leerNumero("or", "cantOreja");
+let don = leerNumero("don", "cantDona");
+let cuer = leerNumero("cuer", "cantCuernito");
+let pas = leerNumero("pas", "cantPastel");
+let gel = leerNumero("gel", "cantGelatina");
+let pan = leerNumero("pan", "cantPanque");
+
+let nombreMembresia = params.get("memb");
+if(!nombreMembresia || nombreMembresia === "null"){ nombreMembresia = localStorage.getItem("membresia"); }
+if(!nombreMembresia || nombreMembresia === "null"){ nombreMembresia = "Sin membresia"; }
+
+let descuentoPorcentaje = Number(params.get("desc"));
+if(!descuentoPorcentaje){ descuentoPorcentaje = Number(localStorage.getItem("descuentoMembresia")) || 0; }
+
+document.getElementById("nombre-memb").textContent = nombreMembresia + " (" + descuentoPorcentaje + "%)";
+
+let html = "";
+let subtotal = 0;
+if(con > 0){ html += "<tr><td>Concha</td><td>"+con+"</td><td>$"+(con*12).toFixed(2)+"</td></tr>"; subtotal += con*12; }
+if(or > 0){ html += "<tr><td>Oreja</td><td>"+or+"</td><td>$"+(or*14).toFixed(2)+"</td></tr>"; subtotal += or*14; }
+if(don > 0){ html += "<tr><td>Dona</td><td>"+don+"</td><td>$"+(don*10).toFixed(2)+"</td></tr>"; subtotal += don*10; }
+if(cuer > 0){ html += "<tr><td>Cuernito</td><td>"+cuer+"</td><td>$"+(cuer*15).toFixed(2)+"</td></tr>"; subtotal += cuer*15; }
+if(pas > 0){ html += "<tr><td>Pastel</td><td>"+pas+"</td><td>$"+(pas*400).toFixed(2)+"</td></tr>"; subtotal += pas*400; }
+if(gel > 0){ html += "<tr><td>Gelatina</td><td>"+gel+"</td><td>$"+(gel*150).toFixed(2)+"</td></tr>"; subtotal += gel*150; }
+if(pan > 0){ html += "<tr><td>Panque</td><td>"+pan+"</td><td>$"+(pan*15).toFixed(2)+"</td></tr>"; subtotal += pan*15; }
+
+let contenedor = document.getElementById("lista-productos");
+if(subtotal > 0){
+  contenedor.innerHTML = "<table><tr><th>Producto</th><th>Cantidad</th><th>Precio</th></tr>" + html + "</table>";
+  let descuentoPesos = subtotal * descuentoPorcentaje / 100;
+  let totalFinal = subtotal - descuentoPesos;
+  document.getElementById("subtotal").textContent = "$" + subtotal.toFixed(2);
+  document.getElementById("descuento").textContent = "-$" + descuentoPesos.toFixed(2) + " (" + nombreMembresia + " " + descuentoPorcentaje + "%)";
+  document.getElementById("total").textContent = "$" + totalFinal.toFixed(2);
+} else {
+  contenedor.innerHTML = '<p class="vacio">No elegiste ningun producto.<br>Regresa al menu y elige un producto</p>';
+  document.getElementById("subtotal").textContent = "$0.00";
+  document.getElementById("descuento").textContent = "$0.00";
+  document.getElementById("total").textContent = "$0.00";
+  
+}
+</script>
+</body>
+</html>
