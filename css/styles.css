@@ -1,8 +1,7 @@
 body{ font-family: arial; margin:0; background:#FFF8EC; }
-@media(max-width:768px) {
+
 .navbar {
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
+
   background: #7A2E00; 
   display: flex;
   align-items: center;
@@ -12,7 +11,7 @@ body{ font-family: arial; margin:0; background:#FFF8EC; }
 }
 
 .navbar .logo {
-  max-width: 100% !important;
+  
   width: 100% !important;
   color: #FFF8EC;
   font-size: 18px;
@@ -29,7 +28,7 @@ body{ font-family: arial; margin:0; background:#FFF8EC; }
   margin: 0;
   padding: 0;
   width: 100%;
-  flex-wrap: wrap;
+ 
   justify-content: center;
   
 }
@@ -39,20 +38,14 @@ body{ font-family: arial; margin:0; background:#FFF8EC; }
   text-decoration: none;
   font-size: 16px;
   transition: color 0.2s;
-   background: #ffe8c2;
-    border-radius: 8px;
-    padding: 6px 10px;
+ 
 }
 
 .nav-links a:hover,
 .nav-links a.activo {
   color: #FFFFFF;         
 }
-  .nav-links li{
-    background: #ffe8c2;
-    border-radius: 8px;
-    padding: 6px 10px;
-  }
+  
   
 header{ background:#F9E79F ; display:flex; align-items:center; justify-content:space-between; padding:10px 20px; }
 header h1{ font-family: fantasy; font-size:50px; color:#7A2E00; margin:0; }
