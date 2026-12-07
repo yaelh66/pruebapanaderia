@@ -66,8 +66,17 @@ section{ flex:1; background:white; border-radius:15px; padding:20px; box-shadow:
 .juego input{ width:60px; height:30px; text-align:center; font-size:14px; margin:3px; }
 .juego button{ width:90%; height:35px; background:#7A2E00; color:white; border-radius:10px; font-size:14px; cursor:pointer; margin-top:5px; }
 .juego .resultado{ font-weight:bold; color:#7A2E00; margin-top:8px; min-height:40px; }
-footer{ background:#7A2E00; color:white; text-align:center; padding:15px; margin-top:20px; }
-.juego input{ width:60px; height:30px; text-align:center; font-size:14px; margin:3px; }
-.juego button{ width:90%; height:35px; background:#7A2E00; color:white; border-radius:10px; font-size:14px; cursor:pointer; margin-top:5px; }
-.juego .resultado{ font-weight:bold; color:#7A2E00; margin-top:8px; min-height:40px; }
-footer{ background:#7A2E00; color:white; text-align:center; padding:15px; margin-top:20px; }
+footer{ background:#7A2E00; color:white; text-align:center; padding:15px; margin-top:20px; }  
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    width: 100%;
+  }
+}
