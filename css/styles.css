@@ -1,52 +1,44 @@
 body{ font-family: arial; margin:0; background:#FFF8EC; }
-
 .navbar {
-
-  background: #7A2E00; 
+  background: #F9E79F; 
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 12px 10px;
-  width: 100%;
+  justify-content: space-between;
+  padding: 15px 40px;
 }
 
 .navbar .logo {
-  
-  width: 100% !important;
-  color: #FFF8EC;
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: black;
+  font-size: 22px;
   font-weight: bold;
   text-decoration: none;
-  justify-content: center;
-  text-align: center;
 }
+
+
 
 .nav-links {
   list-style: none;      
-  display: flex;        
-  gap: 8px;             
+  display: flex;         
+  gap: 25px;            
   margin: 0;
   padding: 0;
-  width: 100%;
- 
-  justify-content: center;
-  
 }
+
+
 
 .nav-links a {
   color: rgba(255, 248, 236, 0.75); 
   text-decoration: none;
   font-size: 16px;
   transition: color 0.2s;
- 
 }
 
-.nav-links a:hover,
-.nav-links a.activo {
-  color: #FFFFFF;         
+.activo {
+  color: #000000;       
 }
-  
-  
 header{ background:#F9E79F ; display:flex; align-items:center; justify-content:space-between; padding:10px 20px; }
 header h1{ font-family: fantasy; font-size:50px; color:#7A2E00; margin:0; }
 header p{ margin:0; font-size:18px; }
@@ -70,8 +62,11 @@ section{ flex:1; background:white; border-radius:15px; padding:20px; box-shadow:
 .juegos{ display:flex; gap:15px; margin-top:15px; }
 
 .juego{ flex:1; text-align:center; border:2px solid #7A2E00; border-radius:15px; padding:15px; background:#FFF8EC; font-family: serif;}
-}
 .juego h3{ color:#7A2E00; margin-top:0; }
+.juego input{ width:60px; height:30px; text-align:center; font-size:14px; margin:3px; }
+.juego button{ width:90%; height:35px; background:#7A2E00; color:white; border-radius:10px; font-size:14px; cursor:pointer; margin-top:5px; }
+.juego .resultado{ font-weight:bold; color:#7A2E00; margin-top:8px; min-height:40px; }
+footer{ background:#7A2E00; color:white; text-align:center; padding:15px; margin-top:20px; }
 .juego input{ width:60px; height:30px; text-align:center; font-size:14px; margin:3px; }
 .juego button{ width:90%; height:35px; background:#7A2E00; color:white; border-radius:10px; font-size:14px; cursor:pointer; margin-top:5px; }
 .juego .resultado{ font-weight:bold; color:#7A2E00; margin-top:8px; min-height:40px; }
