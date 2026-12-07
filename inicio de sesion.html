@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
+   
+   
     <title>Iniciar sesión</title>
-</head>
+
     <style>
         body {
             margin: 0;
@@ -79,42 +81,45 @@
 </head>
 
 <body>
-    <center>
-        <div class="caja">
-            <h1>Bienvenido a la panaderia espiga</h1>
+   <center> <div class="caja">
 
-            <form id="formulario">
-                <input type="email" id="correo" placeholder="correo electronico" required>
-                <input type="password" id="password" placeholder="contraseña" required>
-                <div class="recordar">
-                    <input type="checkbox" id="recordar">
-                    <label for="recordar">Recordar contraseña</label>
-                </div>
-                <button type="submit" id="btn">Iniciar sesion</button>
-                <p id="pantalla" style="color: red; margin-top: 10px;"></p>
-                <div class="olvidarcontraseña">
-                    <a href="https://passwords.google.com/intro?hl=es">¿Olvidaste tu contraseña?</a>
-                </div>
-            </form>
-        </div>
-    </center>
+        <h1>Bienvenido a la panaderia espiga</h1>
+        <p>Visitas en este navegador:<span id="visitas">0 </span></p>
+
+        <form id="formulario">
+            <input type="email"id="correo"placeholder="correo electronico"required>
+            <input type="password"id="password"placeholder="contraseña"required>
+            <div class="recordar">
+                <input type="checkbox" id="recordar">
+                <label for="recordar">Recordar contraseña</label>
+            </div>
+            <button type="button" id="btn">Iniciar sesion</button>
+            <p id="pantalla" style="color: red; margin-top: 10px;"></p>
+            <div class="olvidarcontraseña">
+                <a href=https://passwords.google.com/intro?hl=es>¿Olvidaste tu contraseña?</a>
+            </div>
+        </form>
+    </div></center>
 
     <script>
-        document.getElementById("btn").addEventListener("click", (event) => {
-            event.preventDefault();
+        const total = Number(localStorage.getItem('visitas_pagina')||0) + 1;
+        localStorage.setItem('visitas_pagina', total);
+        document.getElementById('visitas').textContent = total;
 
-            const correo = document.getElementById("correo").value.trim();
-            const password = document.getElementById("password").value.trim();
-            const pantalla = document.getElementById("pantalla");
-
-            if (correo !== "" && password !== "") {
-                pantalla.textContent = "";
-                window.location.href = "index.html";
+        document.getElementById("btn").addEventListener("click",() => {
+            correo = document.getElementById("correo").value;
+            password = document.getElementById("password").value;
+            if (correo != "" && password != "") {
+                window.location.href="index.html";
             } else {
-                pantalla.textContent = "Por favor, completa todos los campos";
+                document.getElementById("pantalla").textContent = "Por favor, completa todos los campos";
+
             }
+
         });
+
     </script>
+
 
 
 </body>
