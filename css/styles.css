@@ -1,7 +1,7 @@
 body{ font-family: arial; margin:0; background:#FFF8EC; }
-/* Barra de navegación horizontal estilo plantilla */
+@media(max-width:768px) {
 .navbar {
-  background: #7A2E00; /* O #F9E79F si la prefieres clara con texto café */
+  background: #7A2E00; 
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,15 +16,15 @@ body{ font-family: arial; margin:0; background:#FFF8EC; }
 }
 
 .nav-links {
-  list-style: none;      /* Quita los puntos de la lista */
-  display: flex;         /* Pone los enlaces en horizontal */
-  gap: 25px;             /* Espacio entre cada botón/enlace */
+  list-style: none;      
+  display: flex;        
+  gap: 25px;             
   margin: 0;
   padding: 0;
 }
 
 .nav-links a {
-  color: rgba(255, 248, 236, 0.75); /* Tono suave como los links inactivos de la plantilla */
+  color: rgba(255, 248, 236, 0.75); 
   text-decoration: none;
   font-size: 16px;
   transition: color 0.2s;
@@ -32,7 +32,7 @@ body{ font-family: arial; margin:0; background:#FFF8EC; }
 
 .nav-links a:hover,
 .nav-links a.activo {
-  color: #FFFFFF;        /* Resalta en blanco al pasar el mouse o estar activo */
+  color: #FFFFFF;         
 }
 header{ background:#F9E79F ; display:flex; align-items:center; justify-content:space-between; padding:10px 20px; }
 header h1{ font-family: fantasy; font-size:50px; color:#7A2E00; margin:0; }
@@ -57,6 +57,7 @@ section{ flex:1; background:white; border-radius:15px; padding:20px; box-shadow:
 .juegos{ display:flex; gap:15px; margin-top:15px; }
 
 .juego{ flex:1; text-align:center; border:2px solid #7A2E00; border-radius:15px; padding:15px; background:#FFF8EC; font-family: serif;}
+}
 .juego h3{ color:#7A2E00; margin-top:0; }
 .juego input{ width:60px; height:30px; text-align:center; font-size:14px; margin:3px; }
 .juego button{ width:90%; height:35px; background:#7A2E00; color:white; border-radius:10px; font-size:14px; cursor:pointer; margin-top:5px; }
